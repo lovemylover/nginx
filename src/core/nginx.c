@@ -201,6 +201,7 @@ main(int argc, char *const *argv)
     ngx_uint_t        i;
     ngx_cycle_t      *cycle, init_cycle;
     ngx_conf_dump_t  *cd;
+    // 配置文件
     ngx_core_conf_t  *ccf;
 
     ngx_debug_init();
@@ -333,7 +334,7 @@ main(int argc, char *const *argv)
     ngx_os_status(cycle->log);
 
     ngx_cycle = cycle;
-
+    // 获取配置文件路径
     ccf = (ngx_core_conf_t *) ngx_get_conf(cycle->conf_ctx, ngx_core_module);
 
     if (ccf->master && ngx_process == NGX_PROCESS_SINGLE) {
